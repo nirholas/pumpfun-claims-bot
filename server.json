@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.nirholas/pumpfun-claims-bot",
   "title": "PumpFun Claims Bot",
-  "description": "MCP server for PumpFun on-chain intelligence — tokens, claims, holders, and bundles.",
+  "description": "MCP server for Pump.fun on Solana: token info, holders, trades, bundles, creator profiles and GitHub social fee claims.",
   "repository": {
     "url": "https://github.com/nirholas/pumpfun-claims-bot",
     "source": "github"
@@ -21,7 +21,7 @@
       "environmentVariables": [
         {
           "name": "GITHUB_TOKEN",
-          "description": "GitHub personal access token — raises API rate limit from 60 to 5000 req/hr",
+          "description": "GitHub personal access token, raises the API rate limit from 60 to 5000 req/hr",
           "isRequired": false,
           "isSecret": true
         },

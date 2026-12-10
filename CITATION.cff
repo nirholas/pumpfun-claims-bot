@@ -1,9 +1,16 @@
 cff-version: 1.2.0
 message: If you use this software, please cite it as below.
 title: "pumpfun-claims-bot"
-abstract: "PumpFun GitHub social fee claim monitor: real-time Telegram feed for first-time creator fee claims on Solana"
+abstract: "Pump.fun Telegram channel bot and MCP server for Solana: posts GitHub social fee claims and token graduations with credibility scores, and gives AI assistants read-only tools for token, holder, trade and creator data."
+version: 2.0.0
+date-released: "2026-11-19"
 repository-code: "https://github.com/nirholas/pumpfun-claims-bot"
 url: "https://three.ws"
+keywords:
+  - pump-fun
+  - solana
+  - mcp-server
+  - telegram-bot
 authors:
   - name: three.ws
     website: "https://three.ws"

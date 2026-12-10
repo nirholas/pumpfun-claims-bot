@@ -95,7 +95,7 @@ Key source files:
 | `src/index.ts` | Entry point — wires everything together |
 | `src/claim-monitor.ts` | PumpFees program watcher |
 | `src/event-monitor.ts` | Pump/PumpAMM log decoder |
-| `src/social-fee-index.ts` | Bootstrap ~148K PDA → mint mappings |
+| `src/social-fee-index.ts` | PDA → mint mappings (live events; optional ~148K bootstrap) |
 | `src/formatters.ts` | Telegram HTML card builders |
 | `src/claim-tracker.ts` | First-claim detection, persistent counters |
 | `src/mcp-server.ts` | MCP tool server |

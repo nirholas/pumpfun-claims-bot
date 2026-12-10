@@ -44,10 +44,11 @@
 
 ## SocialFeeIndex Slow to Start
 
-On startup, the bot fetches ~148K `SharingConfig` accounts. This takes 30–60 seconds depending on RPC latency.
+By default the bot does not preload the index: it skips the bootstrap and builds the index from live `CreateFeeSharingConfig` and `UpdateFeeShares` events (the log says `SocialFeeIndex: skipping GPA bootstrap`). A social fee account created before the bot started may not resolve to a coin until its next event.
 
-- Watch for: `SocialFeeIndex ready: 148234 entries` in the logs
-- Claims received before the index is ready may be missed
+To preload every `SharingConfig` account (~148K), set `SOCIAL_FEE_BOOTSTRAP=true`. This takes 30–60 seconds depending on RPC latency and uses a lot of memory.
+
+- Watch for: `SocialFeeIndex: bootstrapped N mappings from M SharingConfig accounts` in the logs
 - Using a dedicated, low-latency RPC reduces startup time
 
 ---

@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Documentation: the README, plugin skill and docs site now state the real Node.js range (`^22.20.0 || >=24.5.0`), explain that `SocialFeeIndex` builds from live events unless `SOCIAL_FEE_BOOTSTRAP=true`, list `DATA_DIR`, `HEALTH_PORT` and `SOCIAL_FEE_BOOTSTRAP`, and no longer link a website that serves a different project.
+
 ## [2.0.0] - 2026-11-19
 
 Tracks the October 2026 Pump/PumpSwap upgrade and hardens the bot and its MCP server.

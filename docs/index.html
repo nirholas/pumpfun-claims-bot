@@ -1,11 +1,36 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>pumpfun-claims-bot documentation</title>
-<meta name="description" content="PumpFun on-chain intelligence — Telegram feed + MCP server for AI assistants. Query token data, GitHub social fee claims, creator profiles, and more.">
-<meta property="og:title" content="pumpfun-claims-bot documentation">
-<meta property="og:description" content="PumpFun on-chain intelligence — Telegram feed + MCP server for AI assistants. Query token data, GitHub social fee claims, creator profiles, and more.">
+<title>pumpfun-claims-bot: Pump.fun Telegram bot and MCP server for Solana</title>
+<meta name="description" content="Pump.fun Telegram channel bot and MCP server for Solana. Posts GitHub social fee claims and token graduations with credibility scores, and gives Claude and Cursor nine read-only tools for token, holder, trade and creator data.">
+<link rel="canonical" href="https://nirholas.github.io/pumpfun-claims-bot/">
+<meta property="og:title" content="pumpfun-claims-bot: Pump.fun Telegram bot and MCP server for Solana">
+<meta property="og:description" content="Pump.fun Telegram channel bot and MCP server for Solana. Posts GitHub social fee claims and token graduations with credibility scores, and gives Claude and Cursor nine read-only tools for token, holder, trade and creator data.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://nirholas.github.io/pumpfun-claims-bot/">
+<meta property="og:image" content="https://nirholas.github.io/pumpfun-claims-bot/banner.svg">
+<meta property="og:image:alt" content="Solana on-chain events flow through an enrichment pipeline into Telegram channel cards">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="pumpfun-claims-bot: Pump.fun Telegram bot and MCP server for Solana">
+<meta name="twitter:description" content="Pump.fun Telegram channel bot and MCP server for Solana. Posts GitHub social fee claims and token graduations with credibility scores, and gives Claude and Cursor nine read-only tools for token, holder, trade and creator data.">
+<meta name="twitter:image" content="https://nirholas.github.io/pumpfun-claims-bot/banner.svg">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "SoftwareApplication",
+ "name": "pumpfun-claims-bot",
+ "description": "Pump.fun Telegram channel bot and MCP server for Solana. Posts GitHub social fee claims and token graduations with credibility scores, and gives Claude and Cursor nine read-only tools for token, holder, trade and creator data.",
+ "applicationCategory": "DeveloperApplication",
+ "operatingSystem": "Node.js 22.20+ or 24.5+",
+ "softwareVersion": "2.0.0",
+ "url": "https://nirholas.github.io/pumpfun-claims-bot/",
+ "codeRepository": "https://github.com/nirholas/pumpfun-claims-bot",
+ "programmingLanguage": "TypeScript",
+ "author": {
+  "@type": "Person",
+  "name": "nirholas",
+  "url": "https://github.com/nirholas"
+ }
+}</script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='13' font-size='13'>&#128230;</text></svg>">
 <style>
 *,*::before,*::after{box-sizing:border-box}
@@ -70,8 +95,8 @@ footer.site{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mut
 <section class="hero" style="border:0">
   <span class="eyebrow">nirholas / pumpfun-claims-bot</span>
   <h1>pumpfun-claims-bot</h1>
-  <p class="lede">PumpFun on-chain intelligence — Telegram feed + MCP server for AI assistants. Query token data, GitHub social fee claims, creator profiles, and more.</p>
-  <div class="badges"><span class="badge">v1.0.1</span><span class="badge">SEE LICENSE IN LICENSE</span><span class="badge">TypeScript</span></div>
+  <p class="lede">pumpfun-claims-bot is a TypeScript Telegram channel bot and MCP server for Pump.fun on Solana. It posts GitHub social fee claims and token graduations with credibility scores, and gives AI assistants nine read-only tools for token, holder, trade and creator data. It never signs or sends a transaction.</p>
+  <div class="badges"><span class="badge">v2.0.0</span><span class="badge">All rights reserved</span><span class="badge">TypeScript</span></div>
   <div class="cta">
     <a class="btn" href="#start">Get started</a>
     <a class="btn ghost" href="https://github.com/nirholas/pumpfun-claims-bot">View source</a>
@@ -79,13 +104,13 @@ footer.site{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mut
   <div class="install"><code>npx pumpfun-claims-bot</code><button class="copy" type="button">Copy</button></div>
 </section>
 
-<section id="features"><h2 class="sec">What it does</h2><p class="sub">Capabilities documented in this repository.</p><div class="grid"><div class="card"><h3>Features</h3><p>See the <a href="https://github.com/nirholas/pumpfun-claims-bot#readme">full documentation</a> for details.</p></div><div class="card"><h3>Feed Types</h3><p>See the <a href="https://github.com/nirholas/pumpfun-claims-bot#readme">full documentation</a> for details.</p></div><div class="card"><h3>Claim Intelligence</h3><p>See the <a href="https://github.com/nirholas/pumpfun-claims-bot#readme">full documentation</a> for details.</p></div><div class="card"><h3>Graduation Cards</h3><p>See the <a href="https://github.com/nirholas/pumpfun-claims-bot#readme">full documentation</a> for details.</p></div><div class="card"><h3>Influencer Tier System</h3><p>See the <a href="https://github.com/nirholas/pumpfun-claims-bot#readme">full documentation</a> for details.</p></div><div class="card"><h3>Credibility Score &amp; Dev Track Record</h3><p>See the <a href="https://github.com/nirholas/pumpfun-claims-bot#readme">full documentation</a> for details.</p></div></div></section>
+<section id="features"><h2 class="sec">What it does</h2><p class="sub">Capabilities documented in this repository.</p><div class="grid"><div class="card"><h3>GitHub social fee claims</h3><p>Decodes claim_social_fee_pda transactions on the PumpFees program, resolves the coin, and flags first-time claimers and fake claims that paid out nothing.</p></div><div class="card"><h3>Credibility score</h3><p>A deterministic 0-100 verdict with a named factor breakdown, plus each developer's track record across earlier tokens. No model call.</p></div><div class="card"><h3>Enriched Telegram cards</h3><p>GitHub profile, X followers, token and holder data from Pump.fun, graduation cards, and an influencer tier, posted with retry and photo-to-text fallback.</p></div><div class="card"><h3>MCP server</h3><p>Nine read-only tools over stdio (npx pumpfun-claims-bot) or Streamable HTTP: token info, holders, trades, pool liquidity, bundles, creator profiles, GitHub users, claim history, SOL price.</p></div><div class="card"><h3>Multi-RPC failover</h3><p>Rotates across SOLANA_RPC_URLS after three failures per endpoint, with a 60-second cooldown.</p></div><div class="card"><h3>Deploy anywhere</h3><p>Dockerfile (node:24-alpine, non-root) and railway.json included. A health endpoint answers on /health.</p></div></div></section>
 
 <section id="start">
   <h2 class="sec">Get started</h2>
   <p class="sub">Install it, then run your first command.</p>
   <pre><code>npx pumpfun-claims-bot</code></pre>
-  <table><thead><tr><th>Command</th><th>Runs</th></tr></thead><tbody><tr><td><code>npm run dev</code></td><td><code>tsx watch src/index.ts</code></td></tr><tr><td><code>npm run start</code></td><td><code>node dist/index.js</code></td></tr><tr><td><code>npm run build</code></td><td><code>tsc</code></td></tr><tr><td><code>npm run typecheck</code></td><td><code>tsc --noEmit</code></td></tr><tr><td><code>npm run test</code></td><td><code>vitest run</code></td></tr></tbody></table>
+  <table><thead><tr><th>Command</th><th>Runs</th></tr></thead><tbody><tr><td><code>npm run dev</code></td><td><code>tsx watch src/index.ts</code></td></tr><tr><td><code>npm run start</code></td><td><code>node dist/index.js</code></td></tr><tr><td><code>npm run build</code></td><td><code>clean, then tsc -p tsconfig.build.json</code></td></tr><tr><td><code>npm run typecheck</code></td><td><code>tsc --noEmit</code></td></tr><tr><td><code>npm run test</code></td><td><code>vitest run</code></td></tr></tbody></table>
   <p><a href="./getting-started.md">Read the full getting started guide</a></p>
 </section>
 
@@ -127,6 +152,8 @@ footer.site{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mut
   <p><a href="./examples.md">More examples</a></p>
 </section>
 
+<section id="faq"><h2 class="sec">FAQ</h2><p class="sub">The full list is in the <a href="https://github.com/nirholas/pumpfun-claims-bot#faq">README</a>.</p><div class="grid"><div class="card"><h3>How do I use it from Claude Desktop or Cursor?</h3><p>Add an MCP server that runs <code>npx pumpfun-claims-bot</code> over stdio. No API key is required; <code>GITHUB_TOKEN</code> and <code>SOLANA_RPC_URL</code> are optional.</p></div><div class="card"><h3>How do I run my own Telegram feed?</h3><p>Clone the repo, copy <code>.env.example</code> to <code>.env</code>, set <code>TELEGRAM_BOT_TOKEN</code> and <code>CHANNEL_ID</code>, then run <code>npm run build &amp;&amp; npm start</code>. The bot must be an admin of the channel.</p></div><div class="card"><h3>Does a GitHub fee claim prove the developer owns the coin?</h3><p>No. It proves a real withdrawal from a Pump.fun GitHub social-fee account. Token metadata is user-supplied and one fee account can be shared by several coins, so each card carries a verification label.</p></div><div class="card"><h3>Does it need a wallet or private key?</h3><p>No. It only reads Solana RPC and the Pump.fun, GitHub and X APIs, and posts to Telegram. The source has no transaction-signing code.</p></div><div class="card"><h3>Which Node.js version is required?</h3><p>Node.js ^22.20.0 or &gt;=24.5.0, as set in the package engines field.</p></div><div class="card"><h3>Is it open source?</h3><p>The source is public, but the license is all rights reserved: use, copying and modification need the copyright owner's written permission.</p></div></div></section>
+
 <section id="more">
   <h2 class="sec">Reference</h2>
   <div class="grid">
@@ -139,7 +166,7 @@ footer.site{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mut
 </div>
 <footer class="site"><div class="wrap">
   <a href="https://github.com/nirholas/pumpfun-claims-bot">github.com/nirholas/pumpfun-claims-bot</a>
-  &middot; Documentation generated from this repository's own README and manifest.
+  &middot; <a href="https://t.me/pumpfunclaims">Live Telegram channel</a>
 </div></footer>
 <script>
 document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{

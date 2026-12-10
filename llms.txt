@@ -1,8 +1,8 @@
 # pumpfun-claims-bot
 
-> PumpFun GitHub social fee claim monitor: real-time Telegram feed for first-time creator fee claims on Solana
+> Pump.fun Telegram channel bot and MCP server for Solana: posts GitHub social fee claims and token graduations with credibility scores, and exposes nine read-only MCP tools to AI assistants.
 
-pumpfun-claims-bot is an open-source repository by nirholas, part of the three.ws ecosystem.
+pumpfun-claims-bot is a repository by nirholas, part of the three.ws ecosystem.
 
 ## Docs
 

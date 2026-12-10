@@ -4,7 +4,7 @@
 
 ## Prerequisites
 
-- **Node.js** >= 20.0.0 (`node --version` to check)
+- **Node.js** `^22.20.0` or `>=24.5.0` (`node --version` to check)
 - A Solana RPC endpoint (public mainnet works for development, but may rate-limit)
 - A Telegram bot token and channel (optional — the bot logs all events to stdout regardless)
 
@@ -142,7 +142,7 @@ See [first-github-claims.md](first-github-claims.md) for the logic. The implemen
 When the bot starts, it:
 
 1. Loads and validates config from environment
-2. Bootstraps `SocialFeeIndex` — fetches all ~148K `SharingConfig` accounts from the PumpFees program (takes 30–60 seconds)
+2. Prepares `SocialFeeIndex`: builds it from live events, or, with `SOCIAL_FEE_BOOTSTRAP=true`, preloads all ~148K `SharingConfig` accounts from the PumpFees program (takes 30–60 seconds)
 3. Loads `ClaimTracker` from `data/github-first-claims.json` (if it exists)
 4. Connects to Solana via WebSocket
 5. Starts HTTP polling fallback (if WebSocket is unavailable)

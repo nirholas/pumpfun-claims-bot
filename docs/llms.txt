@@ -1,0 +1,22 @@
+# pumpfun-claims-bot
+
+> Pump.fun Telegram channel bot and MCP server for Solana. It posts GitHub social fee claims and token graduations with credibility scores, and exposes nine read-only MCP tools (token info, holders, trades, pool liquidity, bundles, creator profiles, GitHub users, claim history, SOL price). It never signs or sends a transaction.
+
+Install the MCP server with `npx pumpfun-claims-bot` (stdio). Run the Telegram bot from source with `npm run build && npm start`. Requires Node.js ^22.20.0 or >=24.5.0. The license is all rights reserved.
+
+## Docs
+
+- [Getting started](https://nirholas.github.io/pumpfun-claims-bot/getting-started.html): install, configure, run
+- [MCP server](https://nirholas.github.io/pumpfun-claims-bot/mcp-server.html): tools and transports
+- [Overview](https://nirholas.github.io/pumpfun-claims-bot/overview.html): what the bot watches and posts
+- [Feeds](https://nirholas.github.io/pumpfun-claims-bot/feeds.html): claim and graduation feeds
+- [Environment variables](https://nirholas.github.io/pumpfun-claims-bot/environment-variables.html)
+- [Troubleshooting](https://nirholas.github.io/pumpfun-claims-bot/troubleshooting.html)
+- [README](https://github.com/nirholas/pumpfun-claims-bot/blob/main/README.md): full reference and FAQ
+
+## Project
+
+- [Source](https://github.com/nirholas/pumpfun-claims-bot)
+- [Issues](https://github.com/nirholas/pumpfun-claims-bot/issues)
+- [Live Telegram channel](https://t.me/pumpfunclaims)
+- [npm package](https://www.npmjs.com/package/pumpfun-claims-bot)

@@ -12,7 +12,7 @@ The plugin starts the `pumpfun-claims-bot` npm package over stdio (`npx -y pumpf
 - `GITHUB_TOKEN` raises the GitHub API limit from 60 to 5000 requests per hour. Export it in your shell before starting Claude Code.
 - `SOLANA_RPC_URL` Solana HTTP RPC for on-chain queries. Defaults to the public mainnet endpoint, which rate limits quickly; set a dedicated RPC for heavy use.
 
-Requires Node 20 or newer.
+Requires Node 22.20 or newer in the 22 line, or 24.5 or newer (the package `engines` range).
 
 ## Tools
 

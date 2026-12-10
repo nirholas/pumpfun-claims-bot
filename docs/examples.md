@@ -17,7 +17,7 @@ Solana RPC (WebSocket + HTTP polling)
         │
         ▼
 ┌───────────────────┐
-│  SocialFeeIndex   │──▶ Bootstraps ~148K SharingConfig → mint mappings
+│  SocialFeeIndex   │──▶ SharingConfig → mint mappings (live events)
 └────────┬──────────┘
          │
 ┌────────▼──────────┐

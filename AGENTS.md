@@ -1,65 +1,58 @@
 # AGENTS.md
 
-Operating notes for AI coding agents (Claude Code, Codex, Cursor, Copilot and others) working in this repository. Everything here is derived from the files actually in the tree, so trust it over guesses, and update it when the facts change.
+Operating notes for AI coding agents (Claude Code, Codex, Cursor, Copilot and others) working in this repository. Everything here is derived from the files in the tree, so trust it over guesses and update it when the facts change.
 
 ## What this repository is
 
-PumpFun GitHub social fee claim monitor - real-time Telegram feed for first-time creator fee claims on Solana
+pumpfun-claims-bot is a TypeScript Telegram channel bot and MCP server for Pump.fun on Solana. The bot watches the PumpFees program (GitHub social fee claims) and, optionally, the Pump program (graduations), enriches each event, and posts a card to a Telegram channel. The npm package `pumpfun-claims-bot` ships the MCP server: `bin` is `dist/mcp-stdio.js`, which serves nine read-only tools over stdio. The bot never signs or sends a Solana transaction.
 
-- Homepage: https://nirholas.github.io/pumpfun-claims-bot/
+- Docs site (GitHub Pages, served from `docs/` on `main`): https://nirholas.github.io/pumpfun-claims-bot/
 - Source: https://github.com/nirholas/pumpfun-claims-bot
-- Primary language: TypeScript
-- License: Other (see the LICENSE file)
+- License: all rights reserved (see `LICENSE`). Do not add licensing language elsewhere.
 
-## Repository layout
+## Layout
 
-- `docs/`
-- `leaderboard-bot/`
-- `src/`
-- `web/`
-- `README.md`
-- `LICENSE`
-- `CONTRIBUTING.md`
-- `SECURITY.md`
-- `CHANGELOG.md`
-- `package.json`
-- `Dockerfile`
-
-## Setup
-
-```bash
-npm install
-```
+- `src/index.ts`: bot entry point. Wires the monitors, enrichment and Telegram posting.
+- `src/mcp-server.ts`, `src/mcp-stdio.ts`: the MCP server (stdio and Streamable HTTP at `POST /mcp`) and its tool definitions.
+- `src/claim-monitor.ts`, `src/event-monitor.ts`, `src/pump-events.ts`, `src/claim-attribution.ts`: on-chain decoding.
+- `src/credibility.ts`, `src/dev-reputation.ts`, `src/first-claim.ts`, `src/claim-tracker.ts`: scoring and first-claim logic.
+- `src/config.ts`: every environment variable, validated at startup. A new variable goes here, in `.env.example`, and in the README table.
+- `src/__tests__/`: Vitest suites and shared fixtures.
+- `web/web/`: React dashboard prototype (separate `package.json`, not part of the npm package).
+- `leaderboard-bot/`: separate Telegram bot with its own `package.json`.
+- `docs/`: the Pages site (`index.html`) and Markdown guides.
+- `plugins/pumpfun-claims-intel/`, `.claude-plugin/`: Claude Code plugin that starts the MCP server with `npx`.
+- `server.json`, `glama.json`: MCP Registry and Glama listings.
 
 ## Commands
 
 | Task | Command |
 |---|---|
-| dev | `npm run dev` |
-| start | `npm start` |
+| install | `npm install` |
+| dev (bot, hot reload) | `npm run dev` |
 | build | `npm run build` |
+| run built bot | `npm start` |
+| run MCP server from source | `npm run mcp:dev` |
 | test | `npm test` |
 | typecheck | `npm run typecheck` |
 | lint | `npm run lint` |
 | all checks | `npm run check` |
-| build image | `docker build .` |
+| container | `docker build .` |
 
-Run the test and lint commands above before you consider a change finished. If a command fails on code you did not touch, say so in your report instead of silently skipping it.
+Node.js must satisfy `engines` in `package.json` (`^22.20.0 || >=24.5.0`). Run `npm run check` before calling a change finished. If a command fails on code you did not touch, say so in your report.
 
-## Conventions
+## Rules
 
-- TypeScript runs in strict mode; do not loosen `tsconfig.json` to make an error go away.
-- `.env` files are gitignored; never commit credentials, and read configuration from environment variables.
-- Commit messages follow Conventional Commits (`type(scope): summary`), matching the existing history.
-- Read `CONTRIBUTING.md` before opening a pull request.
-- User-visible changes get an entry in `CHANGELOG.md`.
-- Read the surrounding code before adding to it, and match its naming, file organisation and error-handling style.
-- Keep `README.md` accurate: if a change alters behaviour, commands or configuration, update the docs in the same commit.
-- Do not leave TODO comments, stub functions, placeholder data or commented-out code behind. Finish what you start or leave it out.
-- Small, focused commits with a subject line that describes the change, not the act of committing.
+- TypeScript is strict. Do not loosen `tsconfig.json` to silence an error.
+- Never commit `.env` or any token. Configuration comes from environment variables only.
+- The bot is read-only on-chain. Do not add signing, wallet or transaction-sending code.
+- The tool list lives in `src/mcp-server.ts`. When you add or rename a tool, update the README (MCP Tools table and FAQ), `docs/mcp-server.md` and `server.json` in the same commit.
+- Commit messages follow Conventional Commits (`type(scope): summary`). User-visible changes get a `CHANGELOG.md` entry.
+- Keep `README.md` truthful: behavior, commands and variables in the docs must match the code.
+- No TODO comments, stubs, placeholder data or commented-out code.
+- Do not edit `.github/workflows/`.
 
 ## Where to raise things
 
 - Bugs and feature requests: https://github.com/nirholas/pumpfun-claims-bot/issues
-- Questions and ideas: https://github.com/nirholas/pumpfun-claims-bot/discussions
-- Security issues: follow `SECURITY.md`, never a public issue.
+- Security: follow `SECURITY.md`, never a public issue.

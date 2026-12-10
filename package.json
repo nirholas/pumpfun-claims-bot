@@ -2,7 +2,7 @@
   "name": "pumpfun-claims-bot",
   "version": "2.0.0",
   "mcpName": "io.github.nirholas/pumpfun-claims-bot",
-  "description": "PumpFun on-chain intelligence — Telegram feed + MCP server for AI assistants. Query token data, GitHub social fee claims, creator profiles, and more.",
+  "description": "Pump.fun MCP server and Telegram channel bot for Solana: token info, holders, trades, bundles, creator profiles and GitHub social fee claims for AI assistants.",
   "type": "module",
   "license": "SEE LICENSE IN LICENSE",
   "author": "nirholas",
@@ -10,32 +10,27 @@
     "type": "git",
     "url": "https://github.com/nirholas/pumpfun-claims-bot.git"
   },
-  "homepage": "https://github.com/nirholas/pumpfun-claims-bot#mcp-server",
+  "homepage": "https://nirholas.github.io/pumpfun-claims-bot/",
   "bugs": {
     "url": "https://github.com/nirholas/pumpfun-claims-bot/issues"
   },
   "keywords": [
     "mcp",
+    "mcp-server",
     "model-context-protocol",
     "pumpfun",
     "pump-fun",
     "solana",
-    "claims",
     "telegram",
-    "bot",
-    "defi",
-    "on-chain",
-    "ai",
-    "claude",
-    "copilot",
-    "blockchain",
-    "web3",
+    "telegram-bot",
+    "claims",
     "social-fee",
     "github",
-    "token",
+    "on-chain",
     "graduation",
     "monitoring",
-    "mcp-server"
+    "claude",
+    "cursor"
   ],
   "bin": {
     "pumpfun-claims-bot": "dist/mcp-stdio.js"
