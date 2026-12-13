@@ -15,7 +15,7 @@
   "dependencies": {
     "@solana/web3.js": "^3.2.1",
     "bs58": "^6.0.0",
-    "dotenv": "^16.4.7",
+    "dotenv": "^18.0.10",
     "grammy": "^1.48.0"
   },
   "devDependencies": {
