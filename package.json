@@ -58,7 +58,7 @@
     "check": "npm run typecheck && npm run lint && npm test && npm run build"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.30.0",
+    "@modelcontextprotocol/sdk": "^1.32.3",
     "@solana/web3.js": "^3.2.1",
     "bs58": "^6.0.0",
     "dotenv": "^18.0.10",
@@ -70,8 +70,8 @@
     "@types/node": "^26.6.12",
     "eslint": "^10.17.0",
     "tsx": "^4.23.16",
-    "typescript": "^7.0.2",
-    "typescript-eslint": "^8.76.0",
+    "typescript": "^7.1.2",
+    "typescript-eslint": "^8.77.0",
     "vitest": "^5.1.2"
   },
   "overrides": {
